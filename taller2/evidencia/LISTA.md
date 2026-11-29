@@ -2,7 +2,7 @@
 
 Numeración igual a conciliacion.sql y respuesta.sql.
 
-- [  ] 01_pr_ci_verde.png: cada PR fusionado con los 5 checks en verde (metadatos/dedup, gold, conciliación).
+- [ OK ] 01_pr_ci_verde.png: cada PR fusionado con los 5 checks en verde (metadatos/dedup, gold, conciliación).
 - [ OK ] 02_dag_pipeline_taxi_success.png: corrida de pipeline_taxi con las cuatro tareas en success (correr_bronze, correr_silver, correr_gold, cargar_snowflake).
 - [ OK ] 03_dag_parametros.png: parámetros de la corrida con computo = glue_small, limite = todos, mes = 2024-01.
 - [ OK ] 04_glue_job_terminado.png: job de Glue de la corrida en estado SUCCEEDED.
