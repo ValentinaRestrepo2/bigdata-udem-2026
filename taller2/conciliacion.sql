@@ -12,7 +12,10 @@
 
 -- A1. Bronze por motivo de descarte (mismo orden que limpiar_viajes en silver.py).
 -- Resultado: distancia 4946 · duracion 1630 · tarifa 7331 · valido 19650023 · TOTAL bronze 19663930.
--- Interpretación: 4946 + 1630 + 7331 = 13907 descartes; 13907 + 19650023 = 19663930. Cuadra. No hay nulos.
+-- Interpretación: 4946 + 1630 + 7331 = 13907 descartes; 13907 + 19650023 = 19663930. Cuadra.
+-- Nulos: un viaje con trip_miles, trip_time o base_passenger_fare nulos caería en 'valido' en esta consulta
+-- (NULL > 0 no es verdadero), pero silver sí lo descartaría. Como 'valido' (19650023) es igual a las filas de
+-- silver (A2), no hay viajes con esos campos nulos; pickup_datetime y PULocationID nulos tampoco ('nulo' = 0).
 -- El quinto filtro de silver (recogida fuera del mes) no tiene categoría aquí: 'valido' (19650023) es
 -- igual a las filas de silver (A2), así que ese filtro no descartó ningún viaje.
 WITH bronze AS (
@@ -118,3 +121,10 @@ FROM BIGDATA.CONTROL_DEV.WATERMARK
 WHERE TABLA = 'propin_ai_propina_lluvia_zona'
   AND MES = '2024-01'
 ORDER BY INICIO;
+
+-- B3. Prueba de duplicados (A4) con la tabla del equipo: viajes de febrero en Snowflake tras el reproceso.
+-- Resultado: viajes_gold_equipo 1000.
+-- Interpretación: igual a las filas de silver de febrero (A4b): la tabla del equipo tampoco se infló con el segundo lote de bronze.
+SELECT SUM(VIAJES) AS viajes_gold_equipo
+FROM BIGDATA.DEV.PROPIN_AI_PROPINA_LLUVIA_ZONA
+WHERE FECHA >= '2024-02-01' AND FECHA < '2024-03-01';

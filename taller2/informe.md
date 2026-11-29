@@ -21,11 +21,11 @@ Se procesaron **dos meses**: **enero de 2024 completo** (19,66 millones de viaje
 - **El límite de Athena:** con enero completo, `COUNT(DISTINCT _hash_fila)` lee unos 1,26 GB (una huella SHA-256 de 64 caracteres por cada una de las 19,65 millones de filas) y supera el límite de 1 GB por consulta del workgroup `bigdata-wg`. Con 1 000 viajes la misma consulta lee unos pocos kilobytes. El README del taller permite hacer este ejercicio con `limite = 1000`, y así se hizo en la clase 7.
 - **No alterar enero:** reprocesar enero para crear duplicados habría mezclado la prueba con los datos de los que sale la respuesta. Usar otro mes deja intactas las cifras de enero.
 
-El mecanismo que se prueba (`agregar_metadatos` y `deduplicar`) es el mismo para cualquier mes y cualquier tamaño de muestra. Por eso el resultado en febrero vale para enero. El cambio está anotado en la sección 9 del contrato, y los resultados en el bloque A4 de `conciliacion.sql` y en la sección 5 de este informe.
+Las filas de prueba de febrero también quedaron en la tabla del equipo en Snowflake; por eso todas las consultas de la respuesta y de la conciliación filtran enero de 2024. El mecanismo que se prueba (`agregar_metadatos` y `deduplicar`) es el mismo para cualquier mes y cualquier tamaño de muestra. Por eso el resultado en febrero vale para enero. El cambio está anotado en la sección 9 del contrato, y los resultados en el bloque A4 de `conciliacion.sql` y en la sección 5 de este informe.
 
 ### 1.3 Limitación en la medición de costos
 
-Cost Explorer tarda hasta 24 horas en reflejar el consumo, así que el detalle de costos por día de las corridas más recientes del taller todavía no estaba disponible al cerrar este informe. Por eso, el costo de AWS se tomó de la consola de Glue (duración de cada job) y del historial de uso del crédito en **Billing and Cost Management**, en la cuenta de la anfitriona. El consumo por servicio tiene dos limitaciones: agrupa todo el consumo de noviembre de 2026 (clases, pruebas y corridas del taller), no solo la corrida de evidencia, y la cuenta tiene un crédito promocional de AWS, por lo que el total facturado aparece en 0,00 USD aunque los servicios sí registren costo. Las cifras se presentan en la **sección 4**.
+Cost Explorer tarda hasta 24 horas en reflejar el consumo, así que el detalle de costos por día de las corridas más recientes del taller todavía no estaba disponible al cerrar este informe. Por eso, el costo de AWS se tomó de la consola de Glue (duración de cada job) y del historial de uso del crédito en **Billing and Cost Management**, en la cuenta de la anfitriona. El consumo por servicio tiene dos limitaciones: agrupa todo el consumo de noviembre de 2026 (clases, pruebas y corridas del taller), no solo la corrida de evidencia, y la cuenta tiene un crédito promocional de AWS crédito promocional de AWS (evidencia 17), por lo que el total facturado aparece en 0,00 USD aunque los servicios sí registren costo. Las cifras se presentan en la **sección 4**.
 
 ## 2. Hallazgos
 
@@ -34,7 +34,7 @@ Cost Explorer tarda hasta 24 horas en reflejar el consumo, así que el detalle d
 - **Zona sin dueño:** zona donde ninguna de las dos plataformas supera el 70 % de los viajes; es decir, el mercado está repartido entre ambas. Es el grupo de comparación («no dominadas» en el contrato).
 - En los dos casos solo se evalúan zonas con 1 000 o más viajes en el mes, para que la cuota no salga de unos pocos viajes.
 
-**Respuesta: no.** La lluvia casi no mueve la propina, y la concentración del mercado no cambia ese efecto. La hipótesis exigía una diferencia de al menos 0,5 puntos porcentuales a favor de las zonas dominadas, y ninguna empresa la alcanza.
+**Respuesta: no.** La lluvia casi no mueve la propina, y la concentración del mercado no cambia ese efecto. La hipótesis exigía una diferencia de al menos 0,5 puntos porcentuales a favor de las zonas dominadas, y ninguna empresa la alcanza.  Además, en Lyft se cumple la segunda condición de falsedad del contrato («si la propina no sube con la lluvia»): en sus zonas dominadas la propina **baja** 0,336 pp los días con lluvia. En Uber la propina sí sube con la lluvia en los dos grupos, así que esa segunda condición no aplica.
 
 | Empresa | Aumento con lluvia en sus zonas dominadas | Aumento con lluvia en zonas sin dueño | Diferencia | Hipótesis |
 |---|---|---|---|---|
@@ -46,7 +46,7 @@ Cost Explorer tarda hasta 24 horas en reflejar el consumo, así que el detalle d
 **Conclusiones de los resultados:**
 - **Uber:** cuando llueve, la propina sube apenas una décima de punto más en las zonas que domina que en las zonas sin dueño. Es una diferencia demasiado pequeña para justificar campañas distintas por zona.
 - **Lyft:** su cifra **no es concluyente**. Las zonas que domina suman solo **2 670 viajes** en el mes, frente a 813 098 en las zonas sin dueño. Con tan pocos viajes, el porcentaje se mueve mucho por azar.
-- **Tamaño de la muestra:** el mes tuvo **18 días con lluvia y 13 secos**. Es un solo mes: los resultados muestran una tendencia, no una regla.
+- **Tamaño de la muestra:** el mes tuvo **18 días con lluvia y 13 secos**. Es un solo mes: los resultados muestran una tendencia, no una regla.  No se calculó una medida de incertidumbre (por ejemplo, la diferencia lluvia–seco dentro de cada zona con un intervalo por *bootstrap* sobre los días);
 - **Para el negocio (operaciones y mercadeo):** los datos no dan razones para diferenciar incentivos de días de lluvia según la concentración de la zona. Si se quiere actuar por lluvia, conviene hacerlo de forma uniforme y revisarlo con más meses.
 
 ## 3. Conciliación entre capas
@@ -97,13 +97,13 @@ Todas las cifras son de la cuenta de la anfitriona. Glue cobra USD 0,44 por DPU-
 | Amazon Athena | USD 0,01 |
 | **Total** | **USD 4,93** |
 
-*Historial de uso del crédito promocional (evidencia 17). Incluye todo el mes (clases, pruebas y taller), no solo la corrida de evidencia. El crédito lo cubre todo, por eso el total facturado es 0,00 USD. El panel de costos mostraba USD 4,52 porque todavía no reflejaba el último día (ver consideración 1.3).*
+*Historial de uso del crédito promocional (evidencia 17), que muestra el crédito de USD 100 y lo que se ha aplicado a cada servicio. Incluye todo el mes (clases, pruebas y taller), no solo la corrida de evidencia. El crédito lo cubre todo, por eso el total facturado es 0,00 USD. El panel de costo y uso mostraba USD 4,52 (evidencia 17_2) porque todavía no reflejaba el último día (ver consideración 1.3).*Incluye todo el mes (clases, pruebas y taller), no solo la corrida de evidencia. El crédito lo cubre todo, por eso el total facturado es 0,00 USD. El panel de costos mostraba USD 4,52 porque todavía no reflejaba el último día (ver consideración 1.3).*
 
 ### 4.4 Comparación de configuración y conclusiones
 
 - **`glue_medium` no se corrió.** La comparación se hizo entre volúmenes con la misma configuración: un job con 1 000 viajes tarda entre 1 min 20 s y 1 min 56 s, y con el mes completo (19,66 M viajes) entre 1 min 45 s y 4 min 33 s. Es decir, **cerca de 1,5 minutos de cada job son un costo fijo** (arrancar los workers y Spark), que no baja con más workers.
 - **Duplicar los workers no reduciría el tiempo a la mitad.** Con 4 workers solo podría acortarse la parte variable, unos 2,5 a 3 minutos en bronze y silver, mientras que el costo por minuto se duplica. Para un mes, `glue_medium` costaría más por un ahorro de pocos minutos.
-- **Procesar un mes completo cuesta unos USD 0,15 en Glue**, y el job más largo (silver, 4 min 33 s) queda lejos del tiempo límite de 10 minutos de `glue_small`.
+- **Procesar un mes completo cuesta unos USD 0,15 en Glue**, y el job más largo (silver, 4 min 33 s) queda lejos del tiempo límite de 10 minutos por job de `glue_small` (`docs/referencia.md`)..
 - **El mayor gasto no es el procesamiento, sino el Code Editor encendido:** SageMaker representa el 84 % del consumo del mes (USD 4,14 de 4,93), frente al 7 % de Glue. La forma más efectiva de controlar el costo es apagar el Code Editor y Airflow al terminar cada sesión.
 
 **Configuración elegida para correr cada mes:** **`glue_small`**, porque procesa un mes completo en unos 10 minutos de Glue por USD 0,15, sin acercarse al tiempo límite, y porque buena parte del tiempo es fijo, así que más workers costarían más sin reducir el tiempo a la mitad.
@@ -122,7 +122,7 @@ Todas las cifras son de la cuenta de la anfitriona. Glue cobra USD 0,44 por DPU-
 
 En enero, con un solo lote, silver tiene 19 650 023 filas, igual a los viajes válidos de bronze (A1, A2), y la relación entre gold y silver es 1 (A5, B1).
 
-**3. Reprocesar un mes.** Al reprocesar febrero, bronze creó un lote nuevo (de 1 a 2 lotes), pero **silver y gold no crecieron**: siguieron en 1 000 filas y 1 000 viajes (A4b, A4c). La prueba de que `deduplicar` funciona es que silver no hereda el lote repetido. Sin deduplicar, las tres tablas de silver (viajes, zonas y clima) quedarían duplicadas y el cruce de `enriquecer` multiplicaría cada viaje 2 × 2 × 2: silver tendría 2 000 filas y gold sumaría 8 000 viajes (×8 la cifra limpia, ×4 las filas de silver).
+**3. Reprocesar un mes.** Al reprocesar febrero, bronze creó un lote nuevo y quedó con 2 lotes y 2 000 filas, pero solo 1 000 viajes distintos (A4a). Después del reproceso, **silver tiene 1 000 filas y gold suma 1 000 viajes**, tanto en la tabla de la casa en Athena (A4c) como en la tabla del equipo en Snowflake (B3): exactamente el número de viajes distintos, no las 2 000 filas de bronze. La prueba de que `deduplicar` funciona es que silver no hereda el lote repetido. Sin deduplicar, las tres tablas de silver (viajes, zonas y clima) quedarían duplicadas y el cruce de `enriquecer` multiplicaría cada viaje 2 × 2 × 2: silver tendría 2 000 filas y gold sumaría 8 000 viajes (×8 la cifra limpia, ×4 las filas de silver).
 
 **4. Advertencia.** Gold agrupa, así que con duplicados **tiene el mismo número de filas**: lo que se infla es la columna `viajes`. Por eso se compara la **suma de `viajes`** contra las filas de silver, y no el número de filas de gold.
 
