@@ -21,3 +21,4 @@ Numeración igual a conciliacion.sql y respuesta.sql.
 - [ OK ] 15_costos_snowflake.png: créditos de WAREHOUSE_METERING_HISTORY para BIGDATA_WH, del 26 al 28 de noviembre (total y desglose diario).
 - [ OK ] 16_costos_aws_glue.png: duración y DPU de la corrida de Glue.
 - [ OK ] 17_costos_aws_cost_explorer.png: gasto de Glue, Athena y S3 en el periodo del 26 al 28 de noviembre.
+- [ OK ] 18_snowflake_B3_febrero_equipo.png: B3, SUM(VIAJES) de febrero en la tabla del equipo tras el reproceso (1000).
