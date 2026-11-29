@@ -86,9 +86,9 @@ Todas las cifras son de la cuenta de la anfitriona. Glue cobra USD 0,44 por DPU-
 
 *Consulta `WAREHOUSE_METERING_HISTORY` con el rol `ACCOUNTADMIN` (evidencia 15). Un warehouse X-Small consume 1 crédito por hora encendido, así que 0,6538 créditos equivalen a unos 39 minutos de cómputo: la carga del pipeline, la conciliación, la respuesta y las pruebas.*
 
-### 4.3 Consumo de AWS en noviembre de 2026, por servicio
+### 4.3 Consumo de AWS en noviembre de 2026, por servicio (estimado)
 
-| Servicio | Costo |
+| Servicio | Costo estimado |
 |---|---|
 | Amazon SageMaker (Code Editor) | USD 4,14 |
 | AWS Glue | USD 0,36 |
